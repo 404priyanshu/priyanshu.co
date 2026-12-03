@@ -67,7 +67,7 @@ export default async function Home() {
       <JsonLd data={homeJsonLd} />
       <FloatingHeader scrollTitle="Priyanshu Singh" />
       <div className="content-wrapper">
-        <div className="content animate-reveal space-y-16">
+        <div className="content animate-reveal space-y-16 xl:max-w-4xl">
           <HomeIntroduction />
 
           <section aria-labelledby="writing-heading">

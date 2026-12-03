@@ -54,14 +54,14 @@ function TextLink({ href, children }) {
   )
 }
 
-// The one flourish: a pen stroke under the name that draws itself once, in the pink of
-// the "New" badge (see .pen-underline in globals.css). Decorative.
+// The one flourish: a single tapered pen stroke under the name that sweeps in once,
+// matching the pink of the "New" badge (see .pen-underline in globals.css). Decorative.
 function PenUnderline({ children }) {
   return (
     <span className="pen-underline">
       {children}
       <svg viewBox="0 0 200 14" fill="none" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M3 9.5C38 4.5 92 3 140 5.5C164 6.8 184 8.5 197 6.5M24 12C70 9 128 8.6 168 10.2" />
+        <path d="M2 9.8C52 5.4 128 4.4 198 6.4C198.6 6.6 198.4 7.2 197.5 7.2C130 6.8 56 8.2 3.2 11.1C1.8 11.3 1.1 10.2 2 9.8Z" />
       </svg>
     </span>
   )
@@ -101,25 +101,16 @@ export function HomeIntroduction() {
         Hello, I&apos;m <PenUnderline>Priyanshu</PenUnderline>.
       </h1>
 
-      <div className="flex max-w-[62ch] flex-col gap-4 text-[15px] leading-[1.75] text-zinc-500">
+      <div className="flex flex-col gap-3 text-[15px] leading-[1.7] text-pretty text-zinc-500">
         <p className="mb-0">
-          <span className="text-zinc-900">
-            I&apos;m a CS student at Bennett University who would rather ship than sit on an idea.
-          </span>{' '}
-          I build full-stack products end to end: the interface you click, and the databases, queues and models doing
-          the real work behind it.
+          <span className="text-zinc-900">Full-stack AI engineer based in Bengaluru.</span> I build AI products end to
+          end, from interfaces and APIs to evals and fine-tuned models.
         </p>
         <p className="mb-0">
-          <span className="text-zinc-900">Some of it already has paying users.</span>{' '}
-          <TextLink href="https://callaaya.fun">CallAaya</TextLink> ranks 22,000+ live jobs by how well your skills
-          actually fit, then tailors your resume to each one and checks every line against the real thing, so nothing
-          gets made up. <TextLink href="https://classvault.in">ClassVault</TextLink> rescues the notes, past papers and
-          study plans that usually die in college group chats. Along the way I built an AI reviewer that catches bugs
-          and security holes in pull requests, and two Zed editor themes with 63k+ downloads.
-        </p>
-        <p className="mb-0">
-          <span className="text-zinc-900">I like taking systems apart until they stop feeling like magic.</span> Then I
-          write up how they work here, usually with a drawing.
+          <span className="text-zinc-900">Currently an AI Research Intern at Sidecar</span> building a self-hosted
+          ticket triage model, exploring agentic RAG, and shipping tools like{' '}
+          <TextLink href="https://callaaya.fun">CallAaya</TextLink> and{' '}
+          <TextLink href="https://classvault.in">ClassVault</TextLink>.
         </p>
       </div>
 
