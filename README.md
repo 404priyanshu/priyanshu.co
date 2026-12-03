@@ -5,26 +5,29 @@ bookmarks.
 
 ## ✨ Features
 
-- **📝 Blog** - Markdown-based blog posts with beautiful styling
-- **🚀 Journey** - My career timeline and experiences
-- **🛠️ Stack** - Technologies and tools I use
-- **💼 Workspace** - My desk setup and gear
-- **🔖 Bookmarks** - Curated collection of useful links via Raindrop.io
-- **📊 Analytics** - View counts and visitor tracking with Supabase
-- **🎨 Modern UI** - Clean, responsive design with Tailwind CSS
+- **📝 Writing** - Local Markdown blog posts with interactive visuals and RSS
+- **💬 Ask** - Zero-vector-DB BM25 RAG assistant backed by `content/knowledge/`
+- **🗂️ Projects & Journey** - Featured work and career timeline
+- **🛠️ Stack, Workspace & Books** - Tools, desk setup, and reading list
+- **🔖 Bookmarks** - Curated collections synced from Raindrop.io, with AI-moderated public submissions
+- **📊 Analytics** - Bot-filtered view counts with Supabase and Vercel Analytics
+- **🎨 Modern UI** - Clean, responsive design with Tailwind CSS v4 and Radix UI
 
 ## 🗂️ Project Structure
 
 - `/` — Home page
 - `/writing` — Blog listing page
-- `/writing/[slug]` — Individual blog posts (markdown-based)
+- `/writing/[slug]` — Individual blog posts (Markdown-based)
+- `/ask` — AI Q&A assistant grounded in `content/knowledge/`
+- `/projects` — Featured projects
 - `/journey` — Career timeline
 - `/stack` — Tech stack and tools
 - `/workspace` — Desk setup and gear
+- `/books` — Reading list
 - `/bookmarks` — Bookmarks organized by category
 - `/bookmarks/[slug]` — Category-specific bookmarks from Raindrop
-- `/writing.xml` — RSS feed for blog posts
-- `/api` — API routes
+- `/writing.xml` & `/bookmarks.xml` — RSS feeds
+- `/api` — API routes (`chat`, `views`, `posts`, `submit-bookmark`, `revalidate`)
 
 ## 🚀 Running Locally
 
@@ -40,25 +43,35 @@ bun install
 bun dev
 ```
 
-The site will be available at `http://localhost:3000`
+The site will be available at `http://localhost:3000`.
 
-This project is Bun-only. Commit `bun.lockb` whenever dependencies change and do not commit npm, Yarn, or pnpm
-lockfiles.
+This project is Bun-only. Commit `bun.lock` whenever dependencies change and do not commit npm, Yarn, or pnpm lockfiles.
 
 ## 🔧 Environment Variables
 
 Create a `.env.local` file in the root directory:
 
 ```bash
-# Supabase (for view counting)
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+# Supabase (view counts & bookmark submissions)
+SUPABASE_URL=your_supabase_url
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 
-# Raindrop (for bookmarks)
+# Raindrop (bookmarks)
 RAINDROP_TOKEN=your_raindrop_token
+NEXT_REVALIDATE_SECRET=your_revalidate_secret
 
-# Tinybird (optional - for analytics)
-NEXT_PUBLIC_TINYBIRD_TOKEN=your_tinybird_token
+# /ask chat assistant (OpenAI or Groq)
+CHAT_PROVIDER=openai # or groq
+OPENAI_API_KEY=your_openai_api_key
+# GROQ_API_KEY=your_groq_api_key
+# CHAT_MODEL=gpt-5.4-mini
+# CHAT_REASONING_EFFORT=low
+
+# Bookmark submission moderation (optional — TypeSafe AI / Jev)
+TYPESAFE_API_KEY=your_typesafe_api_key
+
+# Optional: enable view tracking locally
+# ENABLE_LOCAL_ANALYTICS=true
 ```
 
 ## 📝 Adding Blog Posts
@@ -85,18 +98,28 @@ Use `bun run blog:verify` when shared article rendering or custom interactive vi
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js 16](https://nextjs.org) (App Router)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com)
-- **Content**: Markdown files (local)
+- **Framework**: [Next.js 16](https://nextjs.org) (App Router) & React 19
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
+- **UI Components**: [Radix UI](https://www.radix-ui.com) / [shadcn/ui](https://ui.shadcn.com)
+- **Content**: Local Markdown (`content/writing/` & `content/knowledge/`)
+- **AI**: OpenAI / Groq (`/ask` chat) & TypeSafe AI (bookmark moderation)
 - **Bookmarks**: [Raindrop.io](https://raindrop.io)
 - **Database**: [Supabase](https://supabase.com)
 - **Deployment**: [Vercel](https://vercel.com)
 - **Package Manager**: [Bun](https://bun.sh)
 
-## 📦 Build for Production
+## 🧪 Scripts & Build
 
 ```bash
+# Run unit tests
+bun test
+
+# Test /ask retrieval for a question
+bun run knowledge:check -- "What did he build with RAG?"
+
+# Lint
+bun run lint
+
 # Build the production version
 bun run build
 
