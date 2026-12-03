@@ -14,6 +14,12 @@ export const SpotlightCard = ({ children, className, ...props }) => {
     rectRef.current = null
   })
 
+  // Adding the same listener twice is a no-op, so this is safe to call on every cache fill.
+  const startListening = () => {
+    window.addEventListener('scroll', clearRectRef.current, { capture: true, passive: true })
+    window.addEventListener('resize', clearRectRef.current, { passive: true })
+  }
+
   const stopListening = () => {
     window.removeEventListener('scroll', clearRectRef.current, true)
     window.removeEventListener('resize', clearRectRef.current)
@@ -24,8 +30,7 @@ export const SpotlightCard = ({ children, className, ...props }) => {
   const handlePointerEnter = (e) => {
     if (e.pointerType === 'touch' || !cardRef.current) return
     rectRef.current = cardRef.current.getBoundingClientRect()
-    window.addEventListener('scroll', clearRectRef.current, { capture: true, passive: true })
-    window.addEventListener('resize', clearRectRef.current, { passive: true })
+    startListening()
   }
 
   const handlePointerLeave = () => {
@@ -35,8 +40,13 @@ export const SpotlightCard = ({ children, className, ...props }) => {
 
   const handlePointerMove = (e) => {
     if (e.pointerType === 'touch' || !cardRef.current) return
-    const rect = rectRef.current ?? cardRef.current.getBoundingClientRect()
-    rectRef.current = rect
+    // A pointer already resting on the card before hydration gets moves without an enter,
+    // so a move that fills the cache also starts the listeners.
+    if (!rectRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect()
+      startListening()
+    }
+    const rect = rectRef.current
     cardRef.current.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
     cardRef.current.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
   }
