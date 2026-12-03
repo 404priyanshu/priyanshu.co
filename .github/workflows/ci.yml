@@ -24,6 +24,6 @@ jobs:
       - name: Run ESLint
         run: bun lint
       - name: Run unit tests
-        run: bun test
+        run: bun run test
       - name: Validate blog posts
         run: bun run blog:check

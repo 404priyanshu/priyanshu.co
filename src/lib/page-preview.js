@@ -31,7 +31,7 @@ const isPrivateIPv4 = (ip) => {
   )
 }
 
-const isPrivateAddress = (ip) => {
+export const isPrivateAddress = (ip) => {
   if (isIP(ip) === 4) return isPrivateIPv4(ip)
 
   const address = ip.toLowerCase()
@@ -76,7 +76,7 @@ const expandIPv6 = (address) => {
   return groups.map((group) => (/^[0-9a-f]{1,4}$/.test(group) ? parseInt(group, 16) : NaN))
 }
 
-function assertAllowedUrl(url) {
+export function assertAllowedUrl(url) {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('Unsupported protocol')
   if (url.port && url.port !== '80' && url.port !== '443') throw new Error('Unsupported port')
   if (url.username || url.password) throw new Error('Credentials in URL')
@@ -164,7 +164,7 @@ const getMeta = (html, key) => {
   return ''
 }
 
-function parseHtml(html) {
+export function parseHtml(html) {
   const body = html
     .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')

@@ -11,7 +11,7 @@
     "blog:new": "node scripts/blog-new.mjs",
     "blog:verify": "bun run blog:check && bun run build",
     "knowledge:check": "bun scripts/knowledge-check.mjs",
-    "test": "bun test",
+    "test": "bun test --conditions=react-server",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

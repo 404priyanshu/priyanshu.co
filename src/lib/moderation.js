@@ -27,6 +27,27 @@ const buildQuestions = (collections) => ({
   })
 })
 
+export function decideModeration(answers, { previewed, inputTokens = 0 }) {
+  const spam = answers.isSpam.noul
+  const fit = answers.isFit.noul
+  const { choice: collection, confidence } = answers.collection
+
+  // An unreadable page is judged from its URL alone, which is not enough to
+  // reject someone's submission.
+  const reject = Boolean(previewed) && spam >= SPAM_REJECT
+  const review = !reject && (spam >= SPAM_REVIEW || fit < FIT_REVIEW)
+
+  return {
+    decision: reject ? 'reject' : review ? 'review' : 'accept',
+    spam,
+    fit,
+    suggestedCollection: collection !== NO_COLLECTION && confidence >= COLLECTION_CONFIDENCE ? collection : null,
+    collectionConfidence: confidence,
+    previewed: Boolean(previewed),
+    inputTokens
+  }
+}
+
 /**
  * Asks Jev what a submitted page is, and turns the answers into a decision.
  *
@@ -48,24 +69,10 @@ export async function moderateBookmark({ url, preview, collections }) {
       questions: buildQuestions(collections)
     })
 
-    const spam = answers.isSpam.noul
-    const fit = answers.isFit.noul
-    const { choice: collection, confidence } = answers.collection
-
-    // An unreadable page is judged from its URL alone, which is not enough to
-    // reject someone's submission.
-    const reject = Boolean(preview) && spam >= SPAM_REJECT
-    const review = !reject && (spam >= SPAM_REVIEW || fit < FIT_REVIEW)
-
-    return {
-      decision: reject ? 'reject' : review ? 'review' : 'accept',
-      spam,
-      fit,
-      suggestedCollection: collection !== NO_COLLECTION && confidence >= COLLECTION_CONFIDENCE ? collection : null,
-      collectionConfidence: confidence,
+    return decideModeration(answers, {
       previewed: Boolean(preview),
       inputTokens: usage.input_tokens
-    }
+    })
   } catch (error) {
     console.error(`Bookmark moderation failed: ${error?.message ?? error}`)
     return null
