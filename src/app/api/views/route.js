@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import supabase from '@/lib/supabase/private'
+import supabase from '@/lib/supabase/public'
 
 export const dynamic = 'force-dynamic'
 

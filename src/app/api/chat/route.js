@@ -42,6 +42,7 @@ const REASONING_EFFORT = process.env.CHAT_REASONING_EFFORT || 'low'
 const MAX_OUTPUT_TOKENS = 2048
 const MAX_MESSAGE_CHARS = 1000
 const MAX_MESSAGES = 12
+const MAX_BODY_BYTES = 64 * 1024
 
 // Per-instance and in memory, so best effort: it stops one visitor from
 // looping, not a distributed attack. Put a spend limit on the API key too.
@@ -106,6 +107,11 @@ function formatSources(chunks) {
 }
 
 export async function POST(req) {
+  const contentLength = Number(req.headers.get('content-length'))
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: 'Request payload is too large.' }, { status: 413 })
+  }
+
   let json
   try {
     json = await req.json()

@@ -3,7 +3,7 @@ import { isbot } from 'isbot'
 import { LRUCache } from 'lru-cache'
 import { NextResponse } from 'next/server'
 
-import supabase from '@/lib/supabase/private'
+import supabase from '@/lib/supabase/public'
 
 // Inlined at build time by next.config.mjs.
 const POST_SLUGS = new Set((process.env.POST_SLUGS ?? '').split(',').filter(Boolean))

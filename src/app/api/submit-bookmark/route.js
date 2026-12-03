@@ -14,7 +14,14 @@ const limiter = rateLimit({
   uniqueTokenPerInterval: 500 // Max 500 IPs
 })
 
+const MAX_BODY_BYTES = 8 * 1024
+
 export async function POST(req) {
+  const contentLength = Number(req.headers.get('content-length'))
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: 'Request payload is too large.' }, { status: 413 })
+  }
+
   let json
   try {
     json = await req.json()
