@@ -6,13 +6,13 @@ export const SITE_URL = sharedMetadata.url
 // Next.js merges metadata shallowly: a page that sets `openGraph` or `alternates`
 // replaces the parent's whole object. So every page builds both objects here, with
 // its own canonical URL, og:url and the shared site-wide fields.
-const RSS_FEED = { 'application/rss+xml': [{ url: '/writing.xml', title: `${sharedMetadata.title} — Writing` }] }
+const RSS_FEED = { 'application/rss+xml': [{ url: '/writing.xml', title: `${sharedMetadata.title} Writing` }] }
 
 export const DEFAULT_OG_IMAGE = {
   url: '/opengraph-image',
   width: sharedMetadata.ogImage.width,
   height: sharedMetadata.ogImage.height,
-  alt: `${sharedMetadata.title}, full-stack and backend developer. Open to work.`
+  alt: `${sharedMetadata.title}, full-stack AI engineer based in Bengaluru. Open to work.`
 }
 
 export const baseOpenGraph = {
@@ -30,8 +30,12 @@ export const rssAlternates = { types: RSS_FEED }
  * @param {string} options.description
  * @param {string} options.path Site-relative path, used for the canonical URL and og:url.
  * @param {object} [options.openGraph] Extra Open Graph fields, such as `type` or `images`.
+ * @param {object} [options.twitter] Extra Twitter card fields.
  */
-export function pageMetadata({ title, description, path, openGraph = {}, ...rest }) {
+export function pageMetadata({ title, description, path, openGraph = {}, twitter = {}, ...rest }) {
+  const images = openGraph.images ?? [DEFAULT_OG_IMAGE]
+  const twitterHandle = `@${PROFILES.twitter.username}`
+
   return {
     title,
     description,
@@ -41,8 +45,17 @@ export function pageMetadata({ title, description, path, openGraph = {}, ...rest
       title,
       description,
       url: path,
-      images: [DEFAULT_OG_IMAGE],
+      images,
       ...openGraph
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: twitterHandle,
+      creator: twitterHandle,
+      title: openGraph.title ?? title,
+      description: openGraph.description ?? description,
+      images,
+      ...twitter
     },
     ...rest
   }
@@ -56,10 +69,11 @@ export const personJsonLd = {
   name: 'Priyanshu Singh',
   url: SITE_URL,
   image: `${SITE_URL}/assets/me.jpg`,
-  jobTitle: 'Full-stack and Backend Developer',
+  jobTitle: 'Full-stack AI Engineer',
   description: sharedMetadata.description,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bennett University' },
-  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  knowsAbout: ['AI Engineering', 'RAG', 'LLM Fine-Tuning', 'Next.js', 'TypeScript', 'Python'],
   sameAs: Object.values(PROFILES).map((profile) => profile.url)
 }
 

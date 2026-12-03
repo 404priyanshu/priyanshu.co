@@ -15,8 +15,8 @@ import { getItemsByYear, getSortedPosts } from '@/lib/utils'
 const LATEST_POST_COUNT = 5
 
 // The tab title carries the role as well as the name: many developers share the name,
-// and "full-stack developer" is what recruiters search for.
-const HOME_TITLE = 'Priyanshu Singh — Full-stack & Backend Developer'
+// and "full-stack AI engineer" matches the roles recruiters search for.
+const HOME_TITLE = 'Priyanshu Singh | Full-stack AI Engineer'
 
 export const metadata = pageMetadata({
   title: { absolute: HOME_TITLE },

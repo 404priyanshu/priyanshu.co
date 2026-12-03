@@ -5,7 +5,7 @@ import { ImageResponse } from 'next/og'
 import { sharedMetadata } from '@/app/shared-metadata'
 import { getBoldFont, getRegularFont } from '@/lib/fonts'
 
-export const alt = `${sharedMetadata.title}, full-stack and backend developer. Open to work.`
+export const alt = `${sharedMetadata.title}, full-stack AI engineer based in Bengaluru. Open to work.`
 export const size = {
   width: sharedMetadata.ogImage.width,
   height: sharedMetadata.ogImage.height
@@ -106,13 +106,11 @@ export default async function Image() {
                   margin: '0 -4px'
                 }}
               >
-                Full-stack & backend
+                Full-stack AI
               </span>
-              <span style={{ marginLeft: 18, flexShrink: 0 }}>developer.</span>
+              <span style={{ marginLeft: 18, flexShrink: 0 }}>engineer.</span>
             </div>
-            <span style={{ fontSize: 36, color: '#6b7280' }}>
-              I build for the web, and for everything that runs behind it.
-            </span>
+            <span style={{ fontSize: 36, color: '#6b7280' }}>Interfaces, backends, evals, and fine-tuned models.</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

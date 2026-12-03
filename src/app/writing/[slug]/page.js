@@ -53,18 +53,34 @@ export async function generateMetadata({ params }) {
 
 function postJsonLd(post) {
   const url = `${SITE_URL}/writing/${post.slug}`
+  const wordCount = (post.content ?? '').trim().split(/\s+/).filter(Boolean).length
+
   return {
-    '@type': 'BlogPosting',
-    '@id': `${url}#article`,
-    headline: post.title,
-    description: post.description || post.title,
-    url,
-    mainEntityOfPage: url,
-    image: `${url}/og.png`,
-    datePublished: new Date(post.date).toISOString(),
-    inLanguage: 'en',
-    author: personJsonLd,
-    publisher: { '@id': PERSON_ID }
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: post.title,
+        description: post.description || post.title,
+        url,
+        mainEntityOfPage: url,
+        image: `${url}/og.png`,
+        datePublished: new Date(post.date).toISOString(),
+        ...(post.updated && { dateModified: new Date(post.updated).toISOString() }),
+        wordCount,
+        inLanguage: 'en',
+        author: personJsonLd,
+        publisher: { '@id': PERSON_ID }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Writing', item: `${SITE_URL}/writing` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url }
+        ]
+      }
+    ]
   }
 }
 
