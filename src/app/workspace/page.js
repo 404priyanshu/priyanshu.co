@@ -19,13 +19,15 @@ export default function WorkspacePage() {
         <div className="content animate-reveal space-y-6">
           <PageTitle title="Workspace" />
 
-          {/* Main workspace featured image (Silver MacBook Air M1 open on a clean desk) */}
+          {/* Main workspace featured image */}
           <div className="space-y-2 select-none">
             <img
-              src="/assets/macbook_air_m1.avif"
-              alt="Silver MacBook Air M1 open on a clean wooden desk setup"
+              src="/assets/workspace-macbook.avif"
+              alt="Silver MacBook open on a warm light-oak desk beside a ceramic coffee cup and paper notebook"
+              width={1376}
+              height={768}
               className="border-zinc-150 max-h-[460px] w-full rounded-xl border object-cover shadow-sm"
-              loading="lazy"
+              fetchPriority="high"
             />
             <div className="py-1 text-center font-mono text-[10px] tracking-widest text-zinc-400 uppercase">
               Workspace
@@ -33,7 +35,7 @@ export default function WorkspacePage() {
           </div>
 
           {/* Structured Product Specs Table */}
-          <SpotlightCard className="border-zinc-150 mt-8 overflow-x-auto rounded-lg border bg-white shadow-xs select-none">
+          <SpotlightCard className="border-zinc-150 mt-8 overflow-x-auto rounded-lg border bg-white shadow-xs">
             <table className="w-full border-collapse text-left text-[12.5px]">
               <thead>
                 <tr className="border-zinc-150 border-b bg-zinc-50/70 font-mono text-[10px] font-semibold tracking-wider text-zinc-500 uppercase">

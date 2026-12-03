@@ -34,29 +34,31 @@ export const FloatingHeader = memo(
     const memoizedMobileDrawer = useMemo(() => <MobileDrawer />, [])
 
     useEffect(() => {
+      if (!scrollTitle) return
+
       const scrollAreaElem = document.querySelector(`#${SCROLL_AREA_ID}`)
+      if (!scrollAreaElem) return
+
+      const desktopQuery = window.matchMedia('(min-width: 1024px)')
 
       const onScroll = (e) => {
+        if (desktopQuery.matches) return
+
         const scrollY = e.target.scrollTop
-
         const translateY = Math.max(100 - scrollY, 0)
-        const opacity = Math.min(
-          Math.max(
-            ((scrollY - MOBILE_SCROLL_THRESHOLD * (MOBILE_SCROLL_THRESHOLD / (scrollY ** 2 / 100))) / 100).toFixed(2),
-            0
-          ),
-          1
+        const rawOpacity =
+          scrollY <= 0
+            ? 0
+            : (scrollY - MOBILE_SCROLL_THRESHOLD * (MOBILE_SCROLL_THRESHOLD / (scrollY ** 2 / 100))) / 100
+        const opacity = Math.round(Math.min(Math.max(rawOpacity, 0), 1) * 100) / 100
+
+        setTransformValues((prev) =>
+          prev.translateY === translateY && prev.opacity === opacity ? prev : { translateY, opacity }
         )
-
-        setTransformValues({ translateY, opacity })
       }
 
-      if (scrollTitle) {
-        scrollAreaElem?.addEventListener('scroll', onScroll, {
-          passive: true
-        })
-      }
-      return () => scrollAreaElem?.removeEventListener('scroll', onScroll)
+      scrollAreaElem.addEventListener('scroll', onScroll, { passive: true })
+      return () => scrollAreaElem.removeEventListener('scroll', onScroll)
     }, [scrollTitle])
 
     const memoizedSubmitBookmarkDrawer = useMemo(
