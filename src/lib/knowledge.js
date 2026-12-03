@@ -23,6 +23,9 @@ const K1 = 1.2
 const B = 0.75
 // A heading names what its chunk is about, so its words count more than body words.
 const HEADING_WEIGHT = 2
+// Previous-turn tokens carry less weight than the current question, so pronoun
+// follow-ups ("what stack did it use?") keep context while topic switches drop it.
+const CONTEXT_WEIGHT = 0.5
 // Chunks below this share of the best score are noise for this query.
 const RELATIVE_CUTOFF = 0.25
 // Follow-up questions come only from chunks this close to the best match, so
@@ -39,8 +42,14 @@ const STOPWORDS = new Set(
 )
 
 function stem(token) {
-  // Plural "s" only. Anything stronger mangles names such as "Ashby" or "Redis".
-  if (token.length > 3 && token.endsWith('s') && !token.endsWith('ss') && !token.endsWith('is')) {
+  // Plural "s" only. Anything stronger mangles names such as "Ashby", "Redis", or "Next.js".
+  if (
+    token.length > 3 &&
+    token.endsWith('s') &&
+    !token.endsWith('ss') &&
+    !token.endsWith('is') &&
+    !token.endsWith('js')
+  ) {
     return token.slice(0, -1)
   }
   return token
@@ -166,16 +175,26 @@ const publicChunk = ({ id, topic, heading, text, pinned, questions }) => ({
 
 /**
  * Returns the pinned chunks plus up to `limit` chunks that best match `query`.
- * Each result has `id`, `topic`, `heading`, `text`, and (for ranked chunks) `score`.
+ * An optional `context` string (e.g. the previous user question) contributes at
+ * a reduced weight so follow-ups keep their subject without drowning out topic
+ * switches. Each result has `id`, `topic`, `heading`, `text`, and (for ranked
+ * chunks) `score`.
  */
-export function retrieve(query, { limit = 4 } = {}) {
+export function retrieve(query, { limit = 4, context = '' } = {}) {
   const index = getIndex()
   const queryTokens = tokenize(query)
+  const querySet = new Set(queryTokens)
+  const contextTokens = context ? tokenize(context).filter((token) => !querySet.has(token)) : []
 
   const pinned = index.chunks.filter((chunk) => chunk.pinned).map(publicChunk)
   const ranked = index.chunks
     .filter((chunk) => !chunk.pinned)
-    .map((chunk) => ({ chunk, score: bm25(chunk, queryTokens, index) }))
+    .map((chunk) => ({
+      chunk,
+      score:
+        bm25(chunk, queryTokens, index) +
+        (contextTokens.length > 0 ? CONTEXT_WEIGHT * bm25(chunk, contextTokens, index) : 0)
+    }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
 

@@ -151,9 +151,9 @@ export async function POST(req) {
   const history = parsed.data.messages
   const question = history.at(-1).content
   // Follow-ups such as "what stack did it use?" name nothing, so the previous
-  // question goes into the search too.
+  // question contributes at a reduced weight without overriding topic switches.
   const previousQuestion = history.findLast((message, i) => message.role === 'user' && i < history.length - 1)
-  const chunks = retrieve(`${question} ${previousQuestion?.content ?? ''}`)
+  const chunks = retrieve(question, { context: previousQuestion?.content ?? '' })
 
   // Sources go in their own system message, apart from the visitor's text, so
   // a visitor cannot pass off fake "sources" (escaping alone did not stop
