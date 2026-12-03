@@ -3,6 +3,7 @@ import path from 'path'
 import { parse } from 'yaml'
 
 const postsDirectory = path.join(process.cwd(), 'content/writing')
+const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,120}$/i
 
 function parseFrontmatter(fileContents) {
   const match = fileContents.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
@@ -37,8 +38,12 @@ export function getPostSlugs() {
 
 // Get post data by slug
 export function getPostBySlug(slug) {
+  if (typeof slug !== 'string') return null
+
   try {
     const realSlug = slug.replace(/\.md$/, '')
+    if (!SLUG_PATTERN.test(realSlug)) return null
+
     const fullPath = path.join(postsDirectory, `${realSlug}.md`)
 
     if (!fs.existsSync(fullPath)) {
