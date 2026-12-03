@@ -146,7 +146,8 @@ export default function ProjectsPage() {
           <div className="space-y-4 pt-8">
             {PROJECTS.map((project, i) => (
               <div key={project.name} className="relative">
-                {i === 0 && <CatSticker size={52} className="absolute -top-[45px] right-4 z-10" />}
+                {/* No z-index here: .cat-sticker-wrap sets its own (30, or 50 while lifted). */}
+                {i === 0 && <CatSticker size={52} className="absolute -top-[45px] right-4" />}
                 <ProjectCard project={project} />
               </div>
             ))}
