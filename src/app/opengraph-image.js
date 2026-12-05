@@ -5,7 +5,7 @@ import { ImageResponse } from 'next/og'
 import { sharedMetadata } from '@/app/shared-metadata'
 import { getBoldFont, getRegularFont } from '@/lib/fonts'
 
-export const alt = `${sharedMetadata.title}, full-stack AI engineer based in Bengaluru. Open to work.`
+export const alt = `${sharedMetadata.title}, full-stack AI engineer based in Greater Noida / Delhi NCR. Open to Bengaluru and remote.`
 export const size = {
   width: sharedMetadata.ogImage.width,
   height: sharedMetadata.ogImage.height
@@ -114,7 +114,7 @@ export default async function Image() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 28, color: '#6b7280' }}>Full-time or internship · Remote or India</span>
+            <span style={{ fontSize: 28, color: '#6b7280' }}>Internships now · Full-time from Jul 2027</span>
             <span
               style={{
                 padding: '12px 26px',

@@ -54,7 +54,7 @@ section, with the keyword list shortened:
 <!-- keywords: education, study, studies, degree, college, university, school, masters, cgpa, gpa, … -->
 <!-- questions: Where did he study? | What is his CGPA? -->
 
-- M.Tech in Computer Science at Bennett University, 2025 to 2027 (in progress). CGPA 8.0/10.
+- M.Tech in Computer Science at Bennett University, 2025 to Jun 2027 (final year). CGPA 8.0/10.
 - B.Tech in Computer Science at R.B.S Engineering and Technology College (AKTU), 2019 to 2024.
 ```
 
@@ -129,9 +129,10 @@ bun run knowledge:check -- "Has he fine-tuned models?"
 
 ```text
 pinned  profile#summary
-  6.38  experience#ai-research-intern-applied-llm-systems-sidecar-…
-  5.92  skills#ai-and-llm-skills
-  2.17  assistant#how-this-chat-works
+  5.78  experience#ai-research-intern-applied-llm-systems-sidecar-…
+  5.45  skills#ai-and-llm-skills
+  3.65  focus#current-focus-agentic-rag
+  2.00  assistant#how-this-chat-works
 ```
 
 That script caught my favourite retrieval bug. "Where did he study?" ranked **ClassVault** above Education, because

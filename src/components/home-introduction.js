@@ -103,13 +103,15 @@ export function HomeIntroduction() {
 
       <div className="flex flex-col gap-3 text-[15px] leading-[1.7] text-pretty text-zinc-500">
         <p className="mb-0">
-          <span className="text-zinc-900">Full-stack AI engineer based in Bengaluru.</span> I build AI products end to
-          end, from interfaces and APIs to evals and fine-tuned models.
+          <span className="text-zinc-900">Full-stack AI engineer based in Greater Noida / Delhi NCR</span> (open to
+          Bengaluru and remote). I build AI products end to end, from interfaces and APIs to evals and fine-tuned
+          models.
         </p>
         <p className="mb-0">
-          <span className="text-zinc-900">Currently an AI Research Intern at Sidecar</span> building a self-hosted
-          ticket triage model, exploring agentic RAG, and shipping tools like{' '}
-          <TextLink href="https://callaaya.fun">CallAaya</TextLink> and{' '}
+          <span className="text-zinc-900">Final-year M.Tech CSE student at Bennett University</span>, graduating Jun
+          2027. Open to AI engineer and full-stack internships now, and full-time roles from Jul 2027. Previously an AI
+          Research Intern at Sidecar (Jun 2026 – Nov 2026), where I built a self-hosted ticket triage model. I explore
+          agentic RAG and ship tools like <TextLink href="https://callaaya.fun">CallAaya</TextLink> and{' '}
           <TextLink href="https://classvault.in">ClassVault</TextLink>.
         </p>
       </div>
@@ -169,8 +171,8 @@ export function HomeClosing() {
       </SectionHeading>
       <div className="flex flex-col items-start gap-4 pt-3">
         <p className="mb-0 max-w-[62ch] text-[15px] leading-[1.75] text-zinc-500">
-          <span className="text-zinc-900">Let&apos;s work together.</span> I&apos;m looking for a full-stack or backend
-          role: full-time or internship, remote or in India.
+          <span className="text-zinc-900">Let&apos;s work together.</span> I&apos;m open to AI engineer and full-stack
+          internships now, and full-time roles from Jul 2027. Greater Noida / Delhi NCR, open to Bengaluru and remote.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <ContactLink href={CONTACT_MAILTO} primary>
