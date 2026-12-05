@@ -7,7 +7,7 @@ title: Education and leadership
 <!-- keywords: education, study, studies, studying, degree, degrees, college, university, school, masters, master's, m.tech, mtech, b.tech, btech, bachelor, bachelors, graduate, graduation, cgpa, gpa, grades, bennett, aktu, rbs, computer science, cs -->
 <!-- questions: Where did he study? | What is his CGPA? -->
 
-- M.Tech in Computer Science at Bennett University, 2025 to 2027 (in progress). CGPA 8.0/10.
+- M.Tech in Computer Science at Bennett University, 2025 to Jun 2027 (final year). CGPA 8.0/10.
 - B.Tech in Computer Science at R.B.S Engineering and Technology College (AKTU), 2019 to 2024.
 
 ## Leadership — AWS Cloud Club, Bennett University

@@ -12,7 +12,7 @@ export const DEFAULT_OG_IMAGE = {
   url: '/opengraph-image',
   width: sharedMetadata.ogImage.width,
   height: sharedMetadata.ogImage.height,
-  alt: `${sharedMetadata.title}, full-stack AI engineer based in Bengaluru. Open to work.`
+  alt: `${sharedMetadata.title}, full-stack AI engineer based in Greater Noida / Delhi NCR. Open to Bengaluru and remote.`
 }
 
 export const baseOpenGraph = {
@@ -72,7 +72,7 @@ export const personJsonLd = {
   jobTitle: 'Full-stack AI Engineer',
   description: sharedMetadata.description,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bennett University' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Greater Noida / Delhi NCR', addressCountry: 'IN' },
   knowsAbout: ['AI Engineering', 'RAG', 'LLM Fine-Tuning', 'Next.js', 'TypeScript', 'Python'],
   sameAs: Object.values(PROFILES).map((profile) => profile.url)
 }

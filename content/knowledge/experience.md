@@ -2,13 +2,14 @@
 title: Work experience
 ---
 
-## AI Research Intern, Applied LLM Systems — Sidecar (Bennett University Hatchery), Jun 2026 to present
+## AI Research Intern, Applied LLM Systems — Sidecar (Bennett University Hatchery), Jun 2026 – Nov 2026
 
-<!-- keywords: current, currently, now, right, working, job, work, experience, intern, internship, research, sidecar, hatchery, startup, noida, fine-tuning, finetuned, qlora, triage, support, tickets, classification, eval, evals, evaluate, evaluating, llm, ci, gate, gpt-4o-mini, cost, latency, self-hosted -->
+<!-- keywords: previous, past, former, job, work, experience, intern, internship, research, sidecar, hatchery, startup, noida, greater, delhi, fine-tuning, finetuned, qlora, triage, support, tickets, classification, eval, evals, evaluate, evaluating, llm, ci, gate, gpt-4o-mini, cost, latency, self-hosted -->
 <!-- questions: How did his fine-tuned model compare to GPT-4o-mini? | How does his CI eval gate block bad models? -->
 
-Priyanshu is an AI Research Intern working on applied LLM systems, based in Noida, since June 2026. He joined Sidecar, a
-startup founded in the Bennett University Hatchery, to build its self-hosted support-ticket triage model.
+Priyanshu was an AI Research Intern on applied LLM systems at Sidecar from Jun 2026 to Nov 2026. He joined Sidecar, a
+startup founded in the Bennett University Hatchery in Greater Noida, to build its self-hosted support-ticket triage
+model.
 
 - He fine-tuned a 3B model with QLoRA on 40k support tickets. It reached 78 macro-F1, against 81 for GPT-4o-mini, at
   about 97% lower cost and with 120 ms first-token latency.
