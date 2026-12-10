@@ -54,7 +54,8 @@ Create a `.env.local` file in the root directory:
 ```bash
 # Supabase (view counts & bookmark submissions)
 SUPABASE_URL=your_supabase_url
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key  # view counts
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key  # bookmark submissions
 
 # Raindrop (bookmarks)
 RAINDROP_TOKEN=your_raindrop_token
