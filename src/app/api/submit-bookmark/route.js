@@ -7,7 +7,7 @@ import { moderateBookmark } from '@/lib/moderation'
 import { getPagePreview } from '@/lib/page-preview'
 import { getBookmarks } from '@/lib/raindrop'
 import rateLimit from '@/lib/rate-limit'
-import supabase from '@/lib/supabase/private'
+import supabase from '@/lib/supabase/public'
 
 const limiter = rateLimit({
   interval: 600 * 1000, // 10 minutes (600 seconds * 1000 ms)
