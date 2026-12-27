@@ -5,6 +5,7 @@ import Markdown from 'markdown-to-jsx'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { CONTACT_EMAIL, SCROLL_AREA_ID } from '@/lib/constants'
+import { derivePage, isNotebookCommand, normalizePhrase, NOTEBOOK_HANDOFF } from '@/lib/notebook'
 import { cn } from '@/lib/utils'
 
 // Starter questions, aimed at people who hire AI engineers. When a starter is
@@ -37,6 +38,24 @@ const fixNameStutter = (text) => text.replace(/\bP(?:r(?:i(?:y(?:a(?:n(?:s(?:h)?
 
 // Model text as the page shows it and sends it back in the history.
 const cleanAnswer = (text) => fixNameStutter(stripCitations(text))
+
+// Opens the notebook when the phrase is right and does nothing when it is not.
+async function openNotebook(command) {
+  if (!normalizePhrase(command) || !crypto.subtle) return
+  try {
+    const { id, secret } = await derivePage(command)
+    const response = await fetch(`/p/${id}`, { method: 'HEAD', cache: 'no-store' })
+    if (!response.ok) return
+    // Never put the secret in the URL: browser history would keep it. The
+    // notebook deletes this entry as soon as it loads.
+    sessionStorage.setItem(NOTEBOOK_HANDOFF, secret)
+    // The destination is a standalone HTML document, outside the React router.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/p/${id}`)
+  } catch {
+    // Offline or storage blocked: stay on the page, and never log the phrase.
+  }
+}
 
 let nextId = 0
 const createId = () => `m${++nextId}`
@@ -202,6 +221,13 @@ export function AskChat() {
       const question = text.trim()
       if (!question || isStreaming) return
 
+      // Local commands must never enter the conversation or its request history.
+      if (isNotebookCommand(question)) {
+        setInput('')
+        await openNotebook(question)
+        return
+      }
+
       const userMessage = { id: createId(), role: 'user', content: question }
       const assistantId = createId()
       // Failed or empty answers are not sent back: the API needs real turns.
@@ -318,12 +344,16 @@ export function AskChat() {
           </label>
           <textarea
             id="ask-input"
+            spellCheck={false}
+            autoCorrect="off"
             ref={inputRef}
             rows={1}
             value={input}
             maxLength={MAX_QUESTION_CHARS}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={onKeyDown}
+            // Hide a phrase from anyone who can see the screen.
+            style={isNotebookCommand(input) ? { WebkitTextSecurity: 'disc' } : undefined}
             placeholder="Ask about Priyanshu…"
             className="field-sizing-content max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-[14px] leading-snug text-zinc-900 outline-hidden placeholder:text-zinc-400"
           />

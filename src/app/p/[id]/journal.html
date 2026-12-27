@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Notebook</title>
+    <style nonce="NONCE_VALUE">
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f2ef;
+        color: #20201f;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: none;
+        border-radius: 9px;
+        background: #21211f;
+        color: white;
+        cursor: pointer;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      button:hover {
+        opacity: 0.82;
+      }
+      :focus-visible {
+        outline: 2px solid #b32e65;
+        outline-offset: 3px;
+      }
+      #gate {
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        padding: 24px;
+      }
+      form {
+        display: grid;
+        width: min(100%, 280px);
+        gap: 16px;
+        text-align: center;
+      }
+      label {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+      input {
+        width: 100%;
+        border: 1px solid #d9d8d4;
+        border-radius: 12px;
+        padding: 14px 0 14px 0.45em;
+        text-align: center;
+        background: white;
+        font: 24px monospace;
+        letter-spacing: 0.45em;
+      }
+      output {
+        display: block;
+        min-height: 24px;
+        font-size: 13px;
+        color: #933055;
+      }
+      main {
+        width: min(100% - 40px, 640px);
+        margin: 5vh auto;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      h1 {
+        font-size: 28px;
+        letter-spacing: -0.05em;
+      }
+      h1:after {
+        content: '.';
+        color: #dc4981;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+        width: 100%;
+        padding: 18px;
+        min-height: 168px;
+        border: 1px solid #dadad4;
+        border-radius: 12px;
+        background: #fff;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      footer {
+        margin: 12px 0 28px;
+      }
+      footer div {
+        display: flex;
+        gap: 8px;
+      }
+      .quiet {
+        background: transparent;
+        color: #4c4c49;
+        padding: 6px 8px;
+      }
+      article {
+        padding: 16px 0;
+        border-top: 1px solid #d7d7d1;
+      }
+      time {
+        font:
+          12px ui-monospace,
+          monospace;
+        color: #62625e;
+      }
+      p {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #notice {
+        color: #53534f;
+      }
+      #notice[data-error] {
+        color: #932850;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="gate">
+      <form autocomplete="off">
+        <label for="code">Enter passcode</label>
+        <input
+          id="code"
+          type="password"
+          autocomplete="off"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          required
+          autofocus
+        />
+        <button id="unlock">Unlock</button>
+        <output id="error" role="alert"></output>
+      </form>
+    </section>
+    <main hidden>
+      <header>
+        <h1>Notebook</h1>
+        <button id="lock" class="quiet">Lock</button>
+      </header>
+      <textarea
+        aria-label="Note"
+        placeholder="What’s on your mind?"
+        spellcheck="false"
+        autocorrect="off"
+        autocomplete="off"
+        maxlength="100000"
+      ></textarea>
+      <footer>
+        <output id="notice" role="status"></output>
+        <div><button class="quiet" id="cancel" hidden>Cancel</button><button id="save">Save</button></div>
+      </footer>
+      <section id="entries" aria-label="Saved notes"></section>
+    </main>
+    <script nonce="NONCE_VALUE" type="module">
+      // Ask leaves the secret in this tab's session storage. Take it once and
+      // delete it, so it is never in a URL, in history or in a request.
+      const secret = sessionStorage.getItem('notebook') ?? ''
+      sessionStorage.removeItem('notebook')
+      const endpoint = location.pathname
+      const select = (selector) => document.querySelector(selector)
+      const gate = select('#gate'),
+        main = select('main'),
+        pin = select('#code'),
+        editor = select('textarea')
+      const entries = select('#entries'),
+        save = select('#save'),
+        cancel = select('#cancel'),
+        notice = select('#notice')
+      const encoder = new TextEncoder()
+      // Browsers can skip autofocus after a navigation from another page.
+      pin.focus()
+      let session, editing, idle, pending, draft
+      const lifetime = 3 * 60 * 1000
+
+      function resetIdle() {
+        clearTimeout(idle)
+        if (session) idle = setTimeout(lock, lifetime)
+      }
+
+      function lock() {
+        pending?.abort()
+        pending = null
+        clearTimeout(idle)
+        // Keep a locked draft only in this tab, encrypted under the same non-extractable key.
+        if (session && editor.value) {
+          const iv = crypto.getRandomValues(new Uint8Array(12))
+          const text = encoder.encode(JSON.stringify({ text: editor.value, id: editing, revision: session.revision }))
+          draft = crypto.subtle
+            .encrypt({ name: 'AES-GCM', iv }, session.key, text)
+            .then((bytes) => ({ iv, bytes }))
+            .catch(() => null)
+        }
+        session = null
+        editing = null
+        entries.replaceChildren()
+        pin.value = editor.value = notice.textContent = select('#error').textContent = ''
+        save.disabled = editor.disabled = cancel.disabled = select('#unlock').disabled = false
+        cancel.hidden = main.hidden = true
+        gate.hidden = false
+        pin.focus()
+      }
+
+      // Keep in step with src/lib/notebook.js, which computes JOURNAL_ACCESS.
+      async function unlock(code) {
+        const password = await crypto.subtle.importKey('raw', encoder.encode(secret + code), 'PBKDF2', false, [
+          'deriveBits'
+        ])
+        const salt = encoder.encode(endpoint.split('/').pop())
+        // Independent halves for server authorization and local authenticated encryption.
+        const bits = new Uint8Array(
+          await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-512', salt, iterations: 600000 }, password, 512)
+        )
+        const proof = Array.from(bits.subarray(0, 32), (b) => b.toString(16).padStart(2, '0')).join('')
+        const key = await crypto.subtle.importKey('raw', bits.subarray(32), 'AES-GCM', false, ['encrypt', 'decrypt'])
+        bits.fill(0)
+        return { key, proof, revision: 'new', notes: [] }
+      }
+
+      function request(state, signal, body) {
+        const headers = { Authorization: 'Bearer ' + state.proof }
+        if (body) {
+          headers['Content-Type'] = 'application/octet-stream'
+          headers['If-Match'] = state.revision
+        }
+        return fetch(endpoint, {
+          method: 'POST',
+          headers,
+          body,
+          signal,
+          cache: 'no-store',
+          credentials: 'omit',
+          redirect: 'error'
+        })
+      }
+
+      select('form').onsubmit = async (event) => {
+        event.preventDefault()
+        if (pending) return
+        const error = select('#error')
+        const code = pin.value
+        pin.value = error.textContent = ''
+        if (!/^[a-f0-9]{64}$/.test(secret)) {
+          error.textContent = 'Open this page again from Ask.'
+          return
+        }
+        const controller = new AbortController()
+        pending = controller
+        select('#unlock').disabled = true
+        try {
+          const state = await unlock(code)
+          const response = await request(state, controller.signal)
+          if (!response.ok) {
+            error.textContent =
+              response.status === 429
+                ? `Too many attempts. Try again in ${waitText(response.headers.get('Retry-After'))}.`
+                : response.status === 401
+                  ? 'Incorrect passcode.'
+                  : 'Could not open notebook.'
+            pin.focus()
+            return
+          }
+          if (response.status !== 204) {
+            const data = new Uint8Array(await response.arrayBuffer())
+            const bytes = await crypto.subtle.decrypt(
+              { name: 'AES-GCM', iv: data.slice(0, 12) },
+              state.key,
+              data.slice(12)
+            )
+            state.notes = JSON.parse(new TextDecoder().decode(bytes))
+            state.revision = response.headers.get('X-Revision')
+            if (!state.revision || !Array.isArray(state.notes)) throw new Error()
+          }
+          if (controller.signal.aborted) return
+          const saved = await draft
+          if (saved) {
+            const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: saved.iv }, state.key, saved.bytes)
+            if (controller.signal.aborted) return
+            const note = JSON.parse(new TextDecoder().decode(raw))
+            if (note.revision === state.revision) editing = note.id
+            cancel.hidden = !editing
+            editor.value = note.text
+            message('Recovered unsaved draft')
+            draft = null
+          }
+          if (controller.signal.aborted) return
+          session = state
+          render()
+          resetIdle()
+          gate.hidden = true
+          main.hidden = false
+          editor.focus()
+        } catch {
+          if (!controller.signal.aborted)
+            error.textContent = 'Could not open notebook. Check your connection and try again.'
+        } finally {
+          if (pending === controller) {
+            pending = null
+            select('#unlock').disabled = false
+          }
+        }
+      }
+
+      function waitText(seconds) {
+        const minutes = Math.max(1, Math.ceil(Number(seconds) / 60))
+        if (minutes >= 120) return `${Math.ceil(minutes / 60)} hours`
+        return minutes === 1 ? '1 minute' : `${minutes} minutes`
+      }
+
+      function message(text, error = false) {
+        notice.toggleAttribute('data-error', error)
+        notice.textContent = text
+      }
+      function compose(note) {
+        editing = note?.id
+        editor.value = note?.text || ''
+        cancel.hidden = !note
+        message(note ? 'Editing' : '')
+        editor.focus()
+      }
+
+      function render() {
+        entries.replaceChildren()
+        for (const note of session.notes) {
+          const card = document.createElement('article')
+          const header = document.createElement('header')
+          const date = document.createElement('time')
+          date.textContent = new Date(note.date).toLocaleString()
+          const text = document.createElement('p')
+          text.textContent = note.text
+          const actions = document.createElement('div')
+          for (const label of ['Edit', 'Delete']) {
+            const button = document.createElement('button')
+            button.className = 'quiet'
+            button.textContent = label
+            button.onclick = () => {
+              if (pending) return
+              if (label === 'Edit') {
+                if (!editor.value || confirm('Discard the current draft?')) compose(note)
+              } else if (confirm('Delete this note?')) {
+                persist(
+                  session.notes.filter((item) => item.id !== note.id),
+                  editing === note.id
+                )
+              }
+            }
+            actions.append(button)
+          }
+          header.append(date, actions)
+          card.append(header, text)
+          entries.append(card)
+        }
+      }
+
+      async function persist(notes, clearEditor) {
+        if (pending || !session) return
+        const state = session
+        const controller = new AbortController()
+        pending = controller
+        editor.disabled = save.disabled = cancel.disabled = true
+        message('Saving…')
+        try {
+          const iv = crypto.getRandomValues(new Uint8Array(12))
+          const ciphertext = await crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv },
+            state.key,
+            encoder.encode(JSON.stringify(notes))
+          )
+          const response = await request(state, controller.signal, new Blob([iv, ciphertext]))
+          if (!response.ok) {
+            message(
+              response.status === 409
+                ? 'Another tab saved changes. Reopen before editing.'
+                : response.status === 413
+                  ? 'Storage limit reached.'
+                  : 'Save failed. Try again.',
+              true
+            )
+            return
+          }
+          const { revision } = await response.json()
+          if (session !== state) return
+          state.notes = notes
+          state.revision = revision
+          if (clearEditor) compose()
+          render()
+          message('Saved')
+        } catch {
+          if (session === state) message('Save unconfirmed. Check your connection.', true)
+        } finally {
+          if (pending === controller) {
+            pending = null
+            editor.disabled = save.disabled = cancel.disabled = false
+          }
+        }
+      }
+      save.onclick = () => {
+        if (!editor.value.trim()) return
+        const text = editor.value
+        const notes = editing
+          ? session.notes.map((note) => (note.id === editing ? { ...note, text } : note))
+          : [{ id: crypto.randomUUID(), date: Date.now(), text }, ...session.notes]
+        persist(notes, true)
+      }
+      cancel.onclick = () => compose()
+      select('#lock').onclick = lock
+      editor.oninput = () => message('Unsaved')
+      for (const type of ['keydown', 'pointerdown', 'input', 'scroll']) document.addEventListener(type, resetIdle)
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') lock()
+      })
+      // A draft lives only in this tab, so closing or reloading it needs a warning.
+      window.addEventListener('beforeunload', (event) => {
+        if (editor.value || draft) event.preventDefault()
+      })
+      window.addEventListener('pagehide', lock)
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) lock()
+      })
+    </script>
+  </body>
+</html>
