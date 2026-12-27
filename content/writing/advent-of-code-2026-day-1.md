@@ -150,3 +150,5 @@ Two quick habits I want to carry forward:
   same structure.
 
 Eleven days left. See you on Day 2.
+
+[Day 2 →](/writing/advent-of-code-2026-day-2)

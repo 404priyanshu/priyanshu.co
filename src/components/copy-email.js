@@ -25,14 +25,15 @@ export function CopyEmail({ email, className }) {
       onClick={copy}
       className={cn(
         'group/copy inline-flex items-center gap-1.5 rounded-md text-xs text-gray-500 transition-colors select-text hover:text-gray-900',
-        className
+        className,
+        isCopied && 'text-emerald-700 hover:text-emerald-700'
       )}
     >
       {email}
       {isCopied ? (
-        <Check size={12} strokeWidth={2} className="text-[#3f8a55]" aria-hidden="true" />
+        <Check size={14} strokeWidth={2.25} aria-hidden="true" />
       ) : (
-        <Copy size={12} strokeWidth={1.75} className="opacity-60 group-hover/copy:opacity-100" aria-hidden="true" />
+        <Copy size={14} strokeWidth={1.75} className="opacity-60 group-hover/copy:opacity-100" aria-hidden="true" />
       )}
       <span className="sr-only" aria-live="polite">
         {isCopied ? 'Email address copied' : 'Copy email address'}

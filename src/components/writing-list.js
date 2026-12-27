@@ -37,7 +37,7 @@ export const WritingList = ({ items }) => {
       const [year, itemsArr] = item
 
       return (
-        <ul className="group/list list-none" key={year}>
+        <ul className="list-none" key={year}>
           {itemsArr.map((item, itemIndex) => {
             const {
               title,
@@ -63,10 +63,10 @@ export const WritingList = ({ items }) => {
                   : 'Views unavailable'
 
             return (
-              <li key={slug} className="group/list-item grid grid-cols-6 p-0 group-hover/list-wrapper:text-gray-300">
+              <li key={slug} className="grid grid-cols-6 p-0">
                 <span
                   className={cn(
-                    'pointer-events-none col-span-1 hidden items-center tabular-nums transition-colors duration-300 group-hover/list:text-gray-900 md:grid',
+                    'pointer-events-none col-span-1 hidden items-center tabular-nums md:grid',
                     itemIndex === 0 && 'border-t border-gray-200'
                   )}
                 >
@@ -74,7 +74,7 @@ export const WritingList = ({ items }) => {
                 </span>
                 <Link
                   href={`/writing/${slug}`}
-                  className="col-span-6 group-hover/list-item:text-gray-900 md:col-span-5"
+                  className="col-span-6 -mx-2 rounded-md px-2 transition-colors duration-200 hover:bg-black/[0.035] focus-visible:bg-black/[0.035] md:col-span-5"
                 >
                   {/* Phones: the title takes the full width, with the date under it. */}
                   <span className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-t border-gray-200 py-4 md:grid-cols-8 md:gap-2">
@@ -130,7 +130,7 @@ export const WritingList = ({ items }) => {
             </span>
           </div>
 
-          <div className="group/list-wrapper">{renderedItems}</div>
+          {renderedItems}
         </div>
       </LazyMotion>
     ),

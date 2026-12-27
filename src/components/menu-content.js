@@ -6,14 +6,14 @@ import { LINKS, PROFILES } from '@/lib/constants'
 export const MenuContent = () => (
   <div className="flex w-full flex-col text-sm">
     <div className="flex flex-col gap-4">
-      <Link href="/" className="link-card inline-flex items-center gap-2 p-2">
+      <Link href="/" className="link-card group/avatar inline-flex items-center gap-2 p-2">
         <img
           src="/assets/me.jpg"
           alt="Priyanshu Singh"
           width={40}
           height={40}
           loading="lazy"
-          className="rounded-full border shadow-xs"
+          className="rounded-full border border-black/10 shadow-xs motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/avatar:scale-105"
           // eslint-disable-next-line react/no-unknown-property
           nopin="nopin"
         />

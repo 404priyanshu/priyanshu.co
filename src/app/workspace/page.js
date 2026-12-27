@@ -22,10 +22,10 @@ export default function WorkspacePage() {
           {/* Main workspace featured image */}
           <div className="space-y-2 select-none">
             <img
-              src="/assets/workspace-macbook.avif"
-              alt="Silver MacBook open on a warm light-oak desk beside a ceramic coffee cup and paper notebook"
-              width={1376}
-              height={768}
+              src="/assets/workspace-afternoon.avif"
+              alt="Sunlit white desk with a MacBook, a display showing misty mountains, and an open notebook"
+              width={1672}
+              height={941}
               className="border-zinc-150 max-h-[460px] w-full rounded-xl border object-cover shadow-sm"
               fetchPriority="high"
             />
@@ -47,7 +47,7 @@ export default function WorkspacePage() {
               <tbody className="divide-y divide-zinc-100 text-zinc-700">
                 {WORKSPACE_ITEMS.map((item) => {
                   const isLocalBlog = item.url?.startsWith('/')
-                  const linkLabel = isLocalBlog ? 'Read' : 'Buy'
+                  const linkLabel = item.linkLabel ?? (isLocalBlog ? 'Read' : 'Buy')
 
                   return (
                     <tr key={item.title} className="transition-colors hover:bg-zinc-50/50">

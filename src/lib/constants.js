@@ -145,9 +145,22 @@ export const WORKSPACE_ITEMS = [
     specs: 'Tilt- and height-adjustable stand'
   },
   {
-    title: '14" MacBook Pro',
-    url: 'https://www.apple.com/nl/macbook-pro/',
-    specs: 'Space Gray, M2, 16GB RAM, 256GB SSD'
+    title: 'MacBook Pro',
+    url: 'https://support.apple.com/en-in/125405',
+    specs: '14-inch, Apple M5',
+    linkLabel: 'Specs'
+  },
+  {
+    title: 'iPhone 16',
+    url: 'https://support.apple.com/en-in/121029',
+    specs: '6.1-inch, Apple A18',
+    linkLabel: 'Specs'
+  },
+  {
+    title: 'Sony WH-1000XM4',
+    url: 'https://www.sony.co.in/electronics/headband-headphones/wh-1000xm4/specifications',
+    specs: 'Wireless, noise cancelling',
+    linkLabel: 'Specs'
   },
   {
     title: 'Apple Magic Trackpad',
@@ -173,11 +186,6 @@ export const WORKSPACE_ITEMS = [
     title: 'Oakywood MagSafe iPhone Stand',
     url: 'https://oakywood.shop/products/magsafe-iphone-stand',
     specs: 'Oak'
-  },
-  {
-    title: 'Apple Airpods Max',
-    url: 'https://www.apple.com/nl/airpods-max/',
-    specs: 'Space Gray'
   },
   {
     title: 'Apple Airpods Pro',

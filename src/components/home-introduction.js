@@ -19,9 +19,9 @@ export function SectionHeading({ id, index, action, children }) {
     <div className="border-zinc-150 mb-1 flex items-baseline justify-between border-b pb-2.5">
       <h2
         id={id}
-        className="mb-0 flex items-baseline gap-2.5 font-mono text-[11px] font-medium tracking-widest text-zinc-500 uppercase"
+        className="mb-0 flex items-baseline gap-2.5 font-mono text-[11px] font-medium tracking-widest text-zinc-600 uppercase"
       >
-        <span className="text-zinc-300 tabular-nums">{index}</span>
+        <span className="text-zinc-500 tabular-nums">{index}</span>
         {children}
       </h2>
       {action}
@@ -33,10 +33,14 @@ export function SectionLink({ href, children }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-1 text-[12.5px] font-medium text-zinc-500 hover:text-zinc-900"
+      className="group inline-flex items-center gap-1 text-[13px] font-medium text-zinc-700 underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-zinc-950 hover:decoration-zinc-400 focus-visible:decoration-current"
     >
       {children}
-      <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      <ArrowRight
+        size={14}
+        className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+        aria-hidden="true"
+      />
     </Link>
   )
 }
@@ -47,7 +51,7 @@ function TextLink({ href, children }) {
     <a
       href={href}
       {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
-      className="decoration-zinc-350 font-medium text-zinc-900 underline underline-offset-4 hover:decoration-zinc-900"
+      className="decoration-zinc-350 font-medium text-zinc-900 underline underline-offset-4 transition-colors duration-200 hover:decoration-zinc-900"
     >
       {children}
     </a>
@@ -71,10 +75,10 @@ function OpenToWork() {
   return (
     <a
       href="#contact"
-      className="inline-flex items-center gap-2 font-mono text-[11px] tracking-widest text-zinc-500 uppercase hover:text-zinc-900"
+      className="inline-flex items-center gap-2 font-mono text-[11px] tracking-widest text-zinc-600 uppercase hover:text-zinc-900"
     >
       <span className="relative flex size-1.5" aria-hidden="true">
-        <span className="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-70 motion-safe:animate-ping" />
+        <span className="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-40 motion-safe:animate-[ping_3s_ease-out_infinite]" />
         <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
       </span>
       Open to work
@@ -92,7 +96,7 @@ export function HomeIntroduction() {
           alt=""
           width={40}
           height={40}
-          className="size-10 rounded-full border-0 object-cover shadow-[0_0_0_2px_white,0_1px_4px_rgb(0_0_0/0.15)] lg:hidden"
+          className="size-10 rounded-full border border-black/10 object-cover shadow-[0_0_0_2px_white,0_1px_4px_rgb(0_0_0/0.15)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-105 lg:hidden"
         />
         <OpenToWork />
       </div>
@@ -101,7 +105,7 @@ export function HomeIntroduction() {
         Hello, I&apos;m <PenUnderline>Priyanshu</PenUnderline>.
       </h1>
 
-      <div className="flex flex-col gap-3 text-[15px] leading-[1.7] text-pretty text-zinc-500">
+      <div className="flex flex-col gap-3 text-[15px] leading-[1.75] text-pretty text-zinc-600">
         <p className="mb-0">
           <span className="text-zinc-900">Full-stack AI engineer based in Greater Noida / Delhi NCR</span> (open to
           Bengaluru and remote). I build AI products end to end, from interfaces and APIs to evals and fine-tuned
@@ -170,7 +174,7 @@ export function HomeClosing() {
         Contact
       </SectionHeading>
       <div className="flex flex-col items-start gap-4 pt-3">
-        <p className="mb-0 max-w-[62ch] text-[15px] leading-[1.75] text-zinc-500">
+        <p className="mb-0 max-w-[62ch] text-[15px] leading-[1.75] text-zinc-600">
           <span className="text-zinc-900">Let&apos;s work together.</span> I&apos;m open to AI engineer and full-stack
           internships now, and full-time roles from Jul 2027. Greater Noida / Delhi NCR, open to Bengaluru and remote.
         </p>
