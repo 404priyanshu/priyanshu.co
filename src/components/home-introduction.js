@@ -109,16 +109,14 @@ export function HomeIntroduction() {
 
       <div className="flex flex-col gap-3 text-[15px] leading-[1.75] text-pretty text-zinc-600">
         <p className="mb-0">
-          <span className="text-zinc-900">Full-stack AI engineer based in Greater Noida / Delhi NCR</span> (open to
-          Bengaluru and remote). I build AI products end to end, from interfaces and APIs to evals and fine-tuned
-          models.
+          I built <TextLink href="https://pukaar.priyanshu.co/">Pukaar</TextLink> to make the phone calls you keep
+          putting off and <TextLink href="https://callaaya.fun">CallAaya</TextLink> to sift through 22,000 job listings
+          so you don&apos;t have to.
         </p>
         <p className="mb-0">
-          <span className="text-zinc-900">Final-year M.Tech CSE student at Bennett University</span>, graduating Jun
-          2027. Open to AI engineer and full-stack internships now, and full-time roles from Jul 2027. Previously an AI
-          Research Intern at Sidecar (Jun 2026 – Nov 2026), where I built a self-hosted ticket triage model. I explore
-          agentic RAG and ship tools like <TextLink href="https://callaaya.fun">CallAaya</TextLink> and{' '}
-          <TextLink href="https://classvault.in">ClassVault</TextLink>.
+          I&apos;m a <span className="text-zinc-900">full-stack AI engineer</span> in Greater Noida, finishing my M.Tech
+          at Bennett University. I build AI products end to end, from interfaces and APIs to evals and fine-tuned
+          models.
         </p>
       </div>
 

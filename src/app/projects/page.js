@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 export const metadata = pageMetadata({
   title: 'Projects',
   description:
-    'Things I have built: an AI job-fit engine, a study platform, a pull-request reviewer and a privacy CLI.',
+    'Things I have built: an AI calling assistant, an AI job-fit engine, a study platform, a pull-request reviewer and a privacy CLI.',
   path: '/projects'
 })
 
@@ -24,6 +24,18 @@ const STATUS = {
 // `url` is where the name links. `repo` adds a GitHub button; leave it out when the
 // code is private or when `url` is already the repository.
 const PROJECTS = [
+  {
+    name: 'Pukaar',
+    status: 'Live',
+    url: 'https://pukaar.priyanshu.co/',
+    repo: 'https://github.com/404priyanshu/pukaar',
+    points: [
+      'Built a personal AI calling assistant for the Sarvam Year-End Hackathon that takes voice or text requests in 11 languages.',
+      'Lets you review what the agent will say before it calls. In message mode, it brings back a translated reply and summary when the recipient agrees to share.',
+      'Scans electricity bills with Sarvam Document AI and reads complaint numbers back to confirm them on a simulated helpline.'
+    ],
+    stack: ['Next.js', 'FastAPI', 'Sarvam AI', 'Pipecat', 'Vobiz']
+  },
   {
     name: 'CallAaya',
     status: 'Live',
