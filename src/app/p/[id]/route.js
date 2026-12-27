@@ -21,7 +21,9 @@ const digestMatches = (input, expected) => {
 async function verifier(context) {
   const { id } = await context.params
   const [address, proof] = (process.env.JOURNAL_ACCESS || '').split('.')
-  if (!process.env.BLOB_READ_WRITE_TOKEN || !/^[a-f0-9]{64}$/.test(id) || !digestMatches(id, address)) return null
+  // The Blob SDK signs in with OIDC when a store ID is set, or else with the static token.
+  const hasStorage = process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN
+  if (!hasStorage || !/^[a-f0-9]{64}$/.test(id) || !digestMatches(id, address)) return null
   return proof
 }
 

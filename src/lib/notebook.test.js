@@ -101,6 +101,21 @@ describe('notebook page', () => {
     assert.equal(await response.text(), '')
   })
 
+  it('needs a Blob credential, and accepts OIDC or the static token', async () => {
+    const token = process.env.BLOB_READ_WRITE_TOKEN
+    const status = async () => (await GET(new Request(ORIGIN), context())).status
+    try {
+      delete process.env.BLOB_READ_WRITE_TOKEN
+      assert.equal(await status(), 404)
+      process.env.BLOB_STORE_ID = 'store_test'
+      assert.equal(await status(), 200)
+    } finally {
+      delete process.env.BLOB_STORE_ID
+      process.env.BLOB_READ_WRITE_TOKEN = token
+    }
+    assert.equal(await status(), 200)
+  })
+
   it('serves the document with a fresh nonce and no caching', async () => {
     const [first, second] = await Promise.all([1, 2].map(() => GET(new Request(ORIGIN), context())))
     const policy = first.headers.get('content-security-policy')
