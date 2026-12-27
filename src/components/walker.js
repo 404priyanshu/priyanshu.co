@@ -31,16 +31,21 @@ function Sprite({ facing }) {
           </g>
           {facing ? (
             <g>
-              <path d="M3 9H2V7H4V5H7V3H10V2H14V3H17V5H20V7H22V9H21V11H23V16H19V17H17V19H7V17H5V16H1V11H3Z" />
-              <path fill="#eee" d="M5 10H8V8H10V10H14V8H16V10H19V15H17V17H7V15H5Z" />
-              <path d="M5 10H19V15H13V12H11V15H5Z" />
-              <path fill="white" d="M6 11H10V14H6ZM14 11H18V14H14Z" />
-              <path d="M8 12h1v2H8zM15 12h1v2h-1zM10 15h1v1h2v-1h1v1h-1v1h-2v-1h-1z" />
+              <path d="M10 2h4v17h-4zM7 3h3v16h-3zM14 3h3v16h-3zM4 4h3v12h-3zM17 4h3v12h-3zM2 6h2v9h-2zM20 6h2v9h-2zM3 15h1v1h-1zM20 15h1v1h-1zM5 16h2v1h-2zM17 16h2v1h-2zM6 17h1v1h-1zM17 17h1v1h-1z" />
+              <path fill="#505050" d="M13 5h2v1h-2zM14 6h2v1h-2z" />
+              <path
+                fill="#f5f5f5"
+                d="M14 7h1v2h-1zM7 8h7v1h-7zM15 8h2v1h-2zM11 9h2v2h-2zM11 12h2v4h-2zM6 14h1v2h-1zM9 14h2v1h-2zM13 14h2v1h-2zM17 14h1v2h-1zM7 15h3v2h-3zM14 15h3v2h-3zM10 16h1v1h-1zM13 16h1v1h-1z"
+              />
+              <path fill="#dadada" d="M6 16h1v1h-1zM17 16h1v1h-1zM7 17h10v1h-10z" />
+              <path fill="#f9b4cf" d="M7 14h2v1h-2zM15 14h2v1h-2z" />
+              <path fill="#fff" d="M6 10h4v1h-4zM14 10h4v1h-4zM6 11h1v2h-1zM9 11h1v2h-1zM14 11h1v2h-1zM17 11h1v2h-1z" />
+              {/* Same pink headphones as the side view, worn over the hair. */}
               <path
                 fill="#f472a6"
-                d="M2 11h3v5H2zM19 11h3v5h-3zM4 10V7H5V5H7V4H17V5H19V7H20V10H19V8H18V6H16V5H8V6H6V8H5V10Z"
+                d="M7 4h10v1h-10zM5 5h3v1h-3zM16 5h3v1h-3zM4 6h2v1h-2zM18 6h2v1h-2zM4 7h1v8h-1zM19 7h1v8h-1zM3 9h1v6h-1zM20 9h1v6h-1z"
               />
-              <path fill="#ffd6e6" d="M2 12h1v2H2zM19 12h1v2h-1z" />
+              <path fill="#ffd6e6" d="M3 10h1v2h-1zM19 10h1v2h-1z" />
             </g>
           ) : (
             <g className={styles.head}>
