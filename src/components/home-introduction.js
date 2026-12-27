@@ -8,9 +8,12 @@ import { CONTACT_EMAIL, CONTACT_MAILTO, PROFILES } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 const SKILLS = [
-  { area: 'Languages', tools: ['TypeScript', 'Python', 'JavaScript'] },
-  { area: 'Frameworks', tools: ['React', 'Next.js', 'Node.js', 'NestJS', 'FastAPI'] },
-  { area: 'Cloud & data', tools: ['AWS', 'PostgreSQL', 'Redis', 'Terraform'] }
+  { area: 'AI applications', tools: ['RAG', 'Hybrid search', 'LangGraph agents', 'Voice AI'] },
+  { area: 'Model engineering', tools: ['QLoRA fine-tuning', 'LLM evaluation', 'Inference with vLLM'] },
+  { area: 'Frontend', tools: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'] },
+  { area: 'Backend', tools: ['Python', 'FastAPI', 'Node.js', 'NestJS'] },
+  { area: 'Databases', tools: ['SQL', 'PostgreSQL', 'pgvector', 'Redis', 'MongoDB'] },
+  { area: 'Infrastructure', tools: ['AWS', 'Docker', 'Terraform', 'GitHub Actions'] }
 ]
 
 // A section opens with a small numbered label over a hairline, like the index of a
