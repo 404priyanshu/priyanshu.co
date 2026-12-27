@@ -2,13 +2,12 @@
 
 import { useEffect, useRef } from 'react'
 
-import { SCROLL_AREA_ID } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 const MIN_PEEL = 0.22
 const TAP_DISTANCE = 4
-const DETACH_DISTANCE = 44
-const HOME_SNAP_RADIUS = 30
+const DETACH_DISTANCE = 12
+const HOME_SNAP_RADIUS = 8
 
 // A glossy vinyl sticker whose top-right corner peels back. Hover lifts the corner and
 // tilts the specular/holo sheen toward the pointer. Press-and-drag peels the corner back;
@@ -46,8 +45,10 @@ export function PeelSticker({
   // the sticker moves. Skipped for reduced motion.
   useEffect(() => {
     const element = ref.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    peekTimer.current = window.setTimeout(() => peek(element), 1400)
+    if (!element) return
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      peekTimer.current = window.setTimeout(() => peek(element), 1400)
+    }
     return () => {
       window.clearTimeout(peekTimer.current)
       window.clearTimeout(stickTimer.current)
@@ -84,15 +85,23 @@ export function PeelSticker({
   function onPointerLeave(event) {
     rectRef.current = null
     stopRectListeners()
-    if (!drag.current) resetSurface(event.currentTarget)
+    if (!drag.current) {
+      delete event.currentTarget.dataset.landed
+      resetSurface(event.currentTarget)
+    }
   }
 
   function onPointerDown(event) {
-    if (event.button !== 0) return
+    if (event.button !== 0 || !event.isPrimary || drag.current) return
+    window.clearTimeout(peekTimer.current)
+    delete event.currentTarget.dataset.peeked
+    delete event.currentTarget.dataset.sticking
+    delete event.currentTarget.dataset.landed
     event.preventDefault()
     event.currentTarget.setPointerCapture(event.pointerId)
-    const scrollEl = document.getElementById(SCROLL_AREA_ID)
+    const scrollEl = event.currentTarget.closest('.scrollable-area')
     drag.current = {
+      pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
       lastX: event.clientX,
@@ -111,6 +120,7 @@ export function PeelSticker({
     const state = drag.current
 
     if (state) {
+      if (event.pointerId !== state.pointerId) return
       const dx = event.clientX - state.startX
       const dy = event.clientY - state.startY
       const dist = Math.hypot(dx, dy)
@@ -177,7 +187,9 @@ export function PeelSticker({
   function onPointerUp(event) {
     const element = event.currentTarget
     const state = drag.current
-    const wasTap = state && !state.moved
+    if (!state || state.pointerId !== event.pointerId) return
+    if (event.type === 'pointerup') onPointerMove(event)
+    const wasTap = !state.moved && event.type === 'pointerup'
     const wasDragging = state?.moved && !state?.lifted
     const wasLifted = state?.lifted
     drag.current = null
@@ -220,6 +232,8 @@ export function PeelSticker({
         element.dataset.placed = ''
       }
 
+      element.dataset.landed = ''
+      resetSurface(element)
       element.dataset.sticking = ''
       window.clearTimeout(stickTimer.current)
       stickTimer.current = window.setTimeout(() => delete element.dataset.sticking, 380)
@@ -248,6 +262,7 @@ export function PeelSticker({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onLostPointerCapture={onPointerUp}
     >
       <span className="peel-sticker-shadow">
         <span className="peel-sticker-front">{children}</span>

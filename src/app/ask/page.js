@@ -2,6 +2,7 @@ import { AskChat } from '@/components/ask-chat'
 import { FloatingHeader } from '@/components/floating-header'
 import { PageTitle } from '@/components/page-title'
 import { ScrollArea } from '@/components/scroll-area'
+import { Walker } from '@/components/walker'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({
 export default function AskPage() {
   return (
     <ScrollArea useScrollAreaId>
+      <Walker />
       <FloatingHeader scrollTitle="Ask" />
       <div className="content-wrapper">
         <div className="content animate-reveal">

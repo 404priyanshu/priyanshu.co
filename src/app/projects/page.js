@@ -1,5 +1,6 @@
 import { CatSticker } from '@/components/cat-sticker'
 import { FloatingHeader } from '@/components/floating-header'
+import { HoverPreview } from '@/components/hover-preview'
 import { PageTitle } from '@/components/page-title'
 import { ScrollArea } from '@/components/scroll-area'
 import { SpotlightCard } from '@/components/ui/spotlight-card'
@@ -90,7 +91,8 @@ function ProjectCard({ project }) {
       <article aria-labelledby={`project-${project.name}`} className="space-y-3">
         <header className="flex items-center gap-3">
           <h2 id={`project-${project.name}`} className="mb-0 text-[15px] font-semibold">
-            <a
+            <HoverPreview
+              preview={project.name}
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -100,7 +102,7 @@ function ProjectCard({ project }) {
               <span className="text-[10px] font-normal text-zinc-400 select-none" aria-hidden="true">
                 ↗
               </span>
-            </a>
+            </HoverPreview>
           </h2>
           <Status status={project.status} />
           {project.repo && (

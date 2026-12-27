@@ -1,4 +1,5 @@
 import { FloatingHeader } from '@/components/floating-header'
+import { JourneyPhoto } from '@/components/hover-preview'
 import { PageTitle } from '@/components/page-title'
 import { ScrollArea } from '@/components/scroll-area'
 import { pageMetadata } from '@/lib/seo'
@@ -28,21 +29,16 @@ export default async function JourneyPage() {
               {/* Blue timeline node dot */}
               <span className="absolute top-1.5 -left-[1.82rem] size-2 rounded-full bg-blue-600 ring-4 ring-white" />
 
-              <div className="space-y-3">
-                <h3 className="text-[14px] leading-none font-semibold tracking-tight text-zinc-950">
-                  Just got myself a new Tesla Model Y Juniper
-                </h3>
+              <JourneyPhoto
+                title="Just got myself a new Tesla Model Y Juniper"
+                src="/assets/tesla_model_y.avif"
+                alt="Sleek dark stealth grey Tesla Model Y Juniper parked in driveway"
+              >
                 <p className="max-w-[65ch] text-[13px] leading-normal font-normal text-zinc-500">
                   Just hit another milestone after buying a house. I'm super excited and totally in love with my very
                   first car.
                 </p>
-                <img
-                  src="/assets/tesla_model_y.avif"
-                  alt="Sleek dark stealth grey Tesla Model Y Juniper parked in driveway"
-                  className="border-zinc-150 h-auto max-w-full rounded-xl border shadow-xs md:max-w-lg"
-                  loading="lazy"
-                />
-              </div>
+              </JourneyPhoto>
             </div>
 
             {/* Timeline Item 2 */}
@@ -50,21 +46,16 @@ export default async function JourneyPage() {
               {/* Blue timeline node dot */}
               <span className="absolute top-1.5 -left-[1.82rem] size-2 rounded-full bg-blue-600 ring-4 ring-white" />
 
-              <div className="space-y-3">
-                <h3 className="text-[14px] leading-none font-semibold tracking-tight text-zinc-950">
-                  Got my very first 3D printer
-                </h3>
+              <JourneyPhoto
+                title="Got my very first 3D printer"
+                src="/assets/desk_3d_printer.avif"
+                alt="Minimalist wooden desk workspace corner showcasing a mini 3D printer"
+              >
                 <p className="max-w-[65ch] text-[13px] leading-normal font-normal text-zinc-500">
                   I got my very first 3D printer: Bambu Lab A1 Mini. Already printed a desk drawer organizer inspired by
                   Scott Ju-Yan. Totally satisfied!
                 </p>
-                <img
-                  src="/assets/desk_3d_printer.avif"
-                  alt="Minimalist wooden desk workspace corner showcasing a mini 3D printer"
-                  className="border-zinc-150 h-auto max-w-full rounded-xl border shadow-xs md:max-w-lg"
-                  loading="lazy"
-                />
-              </div>
+              </JourneyPhoto>
             </div>
           </div>
         </div>

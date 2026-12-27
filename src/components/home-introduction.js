@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { CopyEmail } from '@/components/copy-email'
+import { HoverPreview } from '@/components/hover-preview'
 import { CONTACT_EMAIL, CONTACT_MAILTO, PROFILES } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -21,7 +22,7 @@ export function SectionHeading({ id, index, action, children }) {
         id={id}
         className="mb-0 flex items-baseline gap-2.5 font-mono text-[11px] font-medium tracking-widest text-zinc-600 uppercase"
       >
-        <span className="text-zinc-500 tabular-nums">{index}</span>
+        <span className="text-zinc-300 tabular-nums">{index}</span>
         {children}
       </h2>
       {action}
@@ -48,13 +49,14 @@ export function SectionLink({ href, children }) {
 function TextLink({ href, children }) {
   const isExternal = href.startsWith('http')
   return (
-    <a
+    <HoverPreview
+      preview={children}
       href={href}
       {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
       className="decoration-zinc-350 font-medium text-zinc-900 underline underline-offset-4 transition-colors duration-200 hover:decoration-zinc-900"
     >
       {children}
-    </a>
+    </HoverPreview>
   )
 }
 

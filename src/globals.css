@@ -474,6 +474,7 @@
     --stick-rotate: 0deg;
     position: relative;
     display: inline-flex;
+    pointer-events: auto;
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -489,7 +490,7 @@
   }
 
   @media (hover: hover) {
-    .peel-sticker:hover:not([data-lifted]) {
+    .peel-sticker:hover:not([data-lifted], [data-landed]) {
       --peel: 0.52;
       translate: var(--stick-x) calc(var(--stick-y) - 2px);
     }
@@ -534,7 +535,7 @@
   }
 
   @media (hover: hover) {
-    .peel-sticker:hover .peel-sticker-shadow {
+    .peel-sticker:hover:not([data-landed]) .peel-sticker-shadow {
       filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
     }
   }
@@ -568,6 +569,7 @@
 
   /* Interactive holographic cat sticker details */
   .cat-sticker-wrap {
+    pointer-events: none;
     --eye-x: 0.6px;
     --eye-y: -0.2px;
     display: inline-flex;

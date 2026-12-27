@@ -135,6 +135,7 @@ function QuestionChips({ label, questions, onSelect }) {
         {questions.map((question) => (
           <button
             key={question}
+            data-ask-option=""
             type="button"
             onClick={() => onSelect(question)}
             className="rounded-full border bg-white px-3 py-1.5 text-left text-[12.5px] text-zinc-700 shadow-xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:ring-1 focus-visible:ring-zinc-900"
@@ -307,7 +308,7 @@ export function AskChat() {
         {announcement}
       </p>
 
-      <div className="bg-canvas sticky bottom-0 -mx-1 flex flex-col gap-2 px-1 pt-2 pb-1">
+      <div className="bg-canvas sticky bottom-0 -mx-1 flex flex-col gap-2 px-1 pt-2 pb-[calc(4rem+env(safe-area-inset-bottom))]">
         <form
           onSubmit={onSubmit}
           className="flex items-end gap-2 rounded-2xl border bg-white p-2 shadow-xs transition-colors focus-within:border-zinc-400"
